@@ -17,24 +17,24 @@ Cadence has no daemon of its own. Your jobs are plain launchd plists and crontab
 
 Keyboard shortcuts:
 
-| Shortcut | Action |
-| --- | --- |
-| ⌘N | New launch agent |
-| ⌥⌘N | New cron job |
-| ⇧⌘N | New script |
-| ⌘R | Refresh |
-| ⌘↩ | Run the selected script |
-| ⌘S | Save the script in the Source tab |
+| Shortcut | Action                            |
+| -------- | --------------------------------- |
+| ⌘N       | New launch agent                  |
+| ⌥⌘N      | New cron job                      |
+| ⇧⌘N      | New script                        |
+| ⌘R       | Refresh                           |
+| ⌘↩       | Run the selected script           |
+| ⌘S       | Save the script in the Source tab |
 
 ## How Cadence talks to macOS
 
-| Area | Source |
-| --- | --- |
-| Job state | `launchctl list`, `launchctl print system`, `launchctl print-disabled` |
-| Job details | `launchctl print gui/<uid>/<label>` |
-| Actions | `launchctl bootstrap`, `bootout`, `enable`, `disable`, `kickstart`, `kill` |
-| Cron | `crontab -l` and `crontab -` |
-| Login items | `sfltool dumpbtm` |
+| Area        | Source                                                                     |
+| ----------- | -------------------------------------------------------------------------- |
+| Job state   | `launchctl list`, `launchctl print system`, `launchctl print-disabled`     |
+| Job details | `launchctl print gui/<uid>/<label>`                                        |
+| Actions     | `launchctl bootstrap`, `bootout`, `enable`, `disable`, `kickstart`, `kill` |
+| Cron        | `crontab -l` and `crontab -`                                               |
+| Login items | `sfltool dumpbtm`                                                          |
 
 New jobs get the `PATH` of your login shell. Thus a job finds the same tools as Terminal, for example Homebrew tools. New jobs write their output to `~/Library/Logs/Cadence/<label>.log`.
 
@@ -53,13 +53,13 @@ The command builds the app, copies it to `/Applications`, and opens it.
 
 Other `make` targets:
 
-| Target | Result |
-| --- | --- |
-| `make app` | Builds `build/Cadence.app`. |
-| `make run` | Builds the app and opens it from `build/`. |
-| `make test` | Runs the unit tests. |
-| `make icon` | Makes `Resources/AppIcon.icns` again. |
-| `make clean` | Removes the build output. |
+| Target       | Result                                     |
+| ------------ | ------------------------------------------ |
+| `make app`   | Builds `build/Cadence.app`.                |
+| `make run`   | Builds the app and opens it from `build/`. |
+| `make test`  | Runs the unit tests.                       |
+| `make icon`  | Makes `Resources/AppIcon.icns` again.      |
+| `make clean` | Removes the build output.                  |
 
 ## Layout
 
@@ -69,13 +69,13 @@ Other `make` targets:
 
 Launch arguments open a screen without clicks, for screenshots:
 
-| Argument | Result |
-| --- | --- |
-| `-section <name>` | Shows a section: `upNext`, `attention`, `agents`, `cron`, `scripts`, `loginItems`, `global` or `apple`. |
-| `-select <label>` | Selects a launchd job. Add `-edit YES` to open the editor, or `-tab Log` to show the log. |
-| `-script <file>` | Selects a script. Add `-run YES` to run it. |
-| `-new job` | Opens a new-item sheet. Use `job`, `cron` or `script`. |
-| `-notifyOnFailure NO` | Turns off notifications for this launch. |
+| Argument              | Result                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| `-section <name>`     | Shows a section: `upNext`, `attention`, `agents`, `cron`, `scripts`, `loginItems`, `global` or `apple`. |
+| `-select <label>`     | Selects a launchd job. Add `-edit YES` to open the editor, or `-tab Log` to show the log.               |
+| `-script <file>`      | Selects a script. Add `-run YES` to run it.                                                             |
+| `-new job`            | Opens a new-item sheet. Use `job`, `cron` or `script`.                                                  |
+| `-notifyOnFailure NO` | Turns off notifications for this launch.                                                                |
 
 For example: `open -n build/Cadence.app --args -select com.example.job -tab Log`.
 
