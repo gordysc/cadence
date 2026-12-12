@@ -166,7 +166,7 @@ public struct LaunchJob: Identifiable, Hashable, Sendable {
     /// - Parameters:
     ///   - domain: The folder's domain.
     ///   - folder: The folder to read.
-    /// - Returns: The jobs sorted by label, and the files that failed.
+    /// - Returns: The jobs sorted by display name, and the files that failed.
     public static func load(domain: JobDomain, folder: URL) -> (jobs: [LaunchJob], failures: [URL: String]) {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
         var jobs: [LaunchJob] = []
@@ -180,7 +180,7 @@ public struct LaunchJob: Identifiable, Hashable, Sendable {
                 failures[file] = error.localizedDescription
             }
         }
-        jobs.sort { $0.label.localizedStandardCompare($1.label) == .orderedAscending }
+        jobs.sort { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
         return (jobs, failures)
     }
 }

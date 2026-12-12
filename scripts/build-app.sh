@@ -38,6 +38,10 @@ cp Resources/AppIcon.icns "$app/Contents/Resources/"
     -c "Set :CFBundleVersion $build_number" \
     "$app/Contents/Info.plist"
 
-# "-" means ad-hoc: a signature with no certificate behind it.
-codesign --force --options runtime --timestamp=none --sign "${CODESIGN_IDENTITY:--}" "$app"
+# "-" means ad-hoc: a signature with no certificate behind it. Notarization
+# needs a secure timestamp, so a real identity gets one.
+identity=${CODESIGN_IDENTITY:--}
+timestamp=--timestamp
+[[ $identity == - ]] && timestamp=--timestamp=none
+codesign --force --options runtime "$timestamp" --sign "$identity" "$app"
 echo "Built $app ($version, build $build_number)"

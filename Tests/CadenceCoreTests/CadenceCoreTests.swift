@@ -405,6 +405,19 @@ func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: Int 
         #expect(CronSchedule(expression: "* * *") == .invalid)
     }
 
+    /// Simple expressions round-trip through the editor's entry form.
+    @Test(arguments: ["0 9 * * *", "15 * * * *", "30 8 * * 1,3,5", "0 0 1 * *"])
+    func entryRoundTrip(expression: String) throws {
+        let entry = try #require(CalendarEntry(cronExpression: expression))
+        #expect(entry.cronExpression == expression)
+    }
+
+    /// Nicknames map to entries too; irregular expressions don't.
+    @Test func entryFromNickname() {
+        #expect(CalendarEntry(cronExpression: "@daily")?.cronExpression == "0 0 * * *")
+        #expect(CalendarEntry(cronExpression: "*/5 * * * *") == nil)
+    }
+
     /// Next run for a weekday rule from a Saturday.
     @Test func next() {
         let schedule = CronSchedule(expression: "0 9 * * 1-5")

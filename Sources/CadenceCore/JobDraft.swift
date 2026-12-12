@@ -389,6 +389,24 @@ public struct CalendarEntry: Identifiable, Hashable, Sendable {
         }
     }
 
+    /// The entry as five cron fields: `minute hour day month weekday`.
+    public var cronExpression: String {
+        switch frequency {
+        case .hourly: "\(minute) * * * *"
+        case .daily: "\(minute) \(hour) * * *"
+        case .weekly: "\(minute) \(hour) * * \(weekdays.sorted().map(String.init).joined(separator: ","))"
+        case .monthly: "\(minute) \(hour) \(day) * *"
+        }
+    }
+
+    /// Reads a cron expression the form can show.
+    ///
+    /// - Parameter cronExpression: Five fields or a nickname such as `@daily`.
+    public init?(cronExpression: String) {
+        guard case .rule(let rule) = CronSchedule(expression: cronExpression) else { return nil }
+        self.init(rule: rule)
+    }
+
     /// Equality ignores the ID, so a draft that comes back to its starting
     /// values counts as unchanged.
     ///
